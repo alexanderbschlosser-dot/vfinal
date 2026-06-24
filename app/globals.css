@@ -1,0 +1,711 @@
+/* ===== TOKENS ===== */
+:root {
+  --ink: #2A2F2B;
+  --ink2: #3a403c;
+  --paper: #f5f3ed;
+  --card: #ffffff;
+  --line: #d9d3c7;
+  --accent: #e8521f;
+  --accent-hover: #d2461a;
+  --muted: #6b7785;
+  --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", "Roboto Mono",
+    Menlo, Consolas, monospace;
+}
+
+/* ===== RESET ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  color: var(--ink);
+  background: var(--paper);
+  margin: 0;
+  min-height: 100vh;
+}
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 3px;
+}
+
+/* ===== LAYOUT ===== */
+.wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 20px 80px;
+}
+
+/* ===== HEADER ===== */
+header.top {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+}
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+.brand .dot {
+  color: var(--accent);
+}
+.sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.stats-row {
+  margin-left: auto;
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+}
+.stat {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.stat strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+/* ===== TOOLBAR ===== */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+.search-box input {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 11px 12px 11px 34px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+}
+.search-box input:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 11px;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+.filter-select {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  max-width: 240px;
+}
+.filter-select:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+.count-tag {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  padding: 11px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.btn-accent:hover {
+  background: var(--accent-hover);
+}
+.btn-ghost {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.btn-ghost:hover {
+  border-color: var(--ink);
+}
+
+/* ===== TABLE ===== */
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.products-table thead th {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  text-align: left;
+  color: var(--muted);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #faf8f3;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.products-table tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #efe9dd;
+  font-size: 13px;
+  vertical-align: middle;
+}
+.products-table tbody tr:hover {
+  background: #fbf6ee;
+}
+.products-table tbody tr:last-child td {
+  border-bottom: none;
+}
+td.col-sku {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 12px;
+}
+td.col-upc {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+td.col-size {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+td.col-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+.btn-label {
+  font-size: 12px;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-label:hover {
+  background: var(--ink2);
+}
+.table-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 50px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* ===== MODAL ===== */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 32, 43, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 50;
+  padding: 40px 16px;
+  overflow: auto;
+}
+.modal {
+  background: #fff;
+  border-radius: 6px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+.modal-wide {
+  max-width: 600px;
+}
+.modal h3 {
+  margin: 0;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.modal-body {
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.field.full {
+  grid-column: 1 / 3;
+}
+.field label {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.field input,
+.field select {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+}
+.field input:focus,
+.field select:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+.form-err {
+  color: var(--accent);
+  font-size: 11px;
+  font-family: var(--mono);
+  min-height: 16px;
+  grid-column: 1 / 3;
+}
+.modal-foot {
+  padding: 14px 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* ===== PREVIEW ===== */
+.preview-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 22px;
+}
+.preview-label-wrap {
+  border: 1px dashed var(--line);
+  padding: 14px;
+  background: #fafafa;
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 11px 18px;
+  border-radius: 4px;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* ===== SCAN & PRINT ===== */
+.scan-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.btn-scan {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 3px;
+}
+.btn-scan:hover {
+  border-color: var(--ink);
+}
+.btn-scan.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.scan-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+.scan-panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.scan-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.scan-input {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  padding: 16px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  background: #fafafa;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.scan-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+}
+.scan-input::placeholder {
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: #aaa;
+}
+.scan-ready {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #1f7a4d;
+  white-space: nowrap;
+}
+.scan-dot {
+  width: 8px;
+  height: 8px;
+  background: #1f7a4d;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.scan-history {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.scan-history-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.scan-clear {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: none;
+  color: var(--muted);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.scan-clear:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.scan-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid #f0ece4;
+  font-size: 12px;
+}
+.scan-entry:last-child {
+  border-bottom: none;
+}
+.scan-time {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  min-width: 70px;
+}
+.scan-upc {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 12px;
+  min-width: 110px;
+}
+.scan-info {
+  flex: 1;
+  font-size: 12px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.scan-miss {
+  color: var(--accent);
+  font-weight: 600;
+}
+.scan-badge {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.scan-badge.printed {
+  background: #e3f1e9;
+  color: #1f7a4d;
+}
+.scan-badge.not_found {
+  background: #fde8e1;
+  color: #c0392b;
+}
+
+/* =========================================================
+   LABEL — 1.75in × 1.5in
+   Matches the Dillard's reference layout exactly.
+   Font: Poppins | Color: #2A2F2B | BG: #FFFFFF
+   Barcode bars + UPC number are SEPARATE elements.
+   ========================================================= */
+.bd-label {
+  width: 1.75in;
+  height: 1.5in;
+  background: #FFFFFF;
+  color: #2A2F2B;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Spacing matches Image 2 reference */
+  padding: 0.1in 0.1in 0.08in;
+  text-align: center;
+}
+
+/* ---- Product type (top, bold, centered) ---- */
+.bd-label .l-type {
+  width: 100%;
+  font-weight: 800;
+  font-size: 7pt;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  max-height: 2.3em;
+  overflow: hidden;
+  word-wrap: break-word;
+}
+
+/* ---- Meta row: STYLE left / COLOR right ---- */
+.bd-label .l-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 0.05in;
+}
+.bd-label .l-meta .left,
+.bd-label .l-meta .right {
+  min-width: 0;
+  flex: 1;
+}
+.bd-label .l-meta .left {
+  text-align: left;
+}
+.bd-label .l-meta .right {
+  text-align: right;
+}
+.bd-label .l-meta .lab {
+  font-size: 4pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  display: block;
+  color: #2A2F2B;
+}
+.bd-label .l-meta .val {
+  font-size: 5pt;
+  font-weight: 600;
+  line-height: 1.2;
+  display: block;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #2A2F2B;
+}
+
+/* ---- Barcode (bars only — largest element) ---- */
+.bd-label .l-barcode {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin-top: 0.04in;
+  overflow: hidden;
+}
+.bd-label .l-barcode svg {
+  display: block;
+  max-width: 100%;
+  height: 100%;
+}
+
+/* ---- UPC number (dedicated, fixed size, never clips) ---- */
+.bd-label .l-upc {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 6.5pt;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  margin-top: 0.01in;
+  color: #2A2F2B;
+}
+
+/* ---- Size (bold, centered) ---- */
+.bd-label .l-size {
+  font-weight: 700;
+  font-size: 7pt;
+  line-height: 1;
+  margin-top: 0.04in;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: #2A2F2B;
+}
+
+/* ---- Product name (bottom) ---- */
+.bd-label .l-name {
+  font-weight: 400;
+  font-size: 6.5pt;
+  line-height: 1.1;
+  margin-top: 0.02in;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: #2A2F2B;
+}
+
+/* ===== 1.5" × 1.5" SQUARE VARIANT ===== */
+.bd-label.sz-square {
+  width: 1.5in;
+  height: 1.5in;
+  padding: 0.08in 0.08in 0.06in;
+}
+.bd-label.sz-square .l-type {
+  font-size: 6pt;
+}
+.bd-label.sz-square .l-meta .val {
+  font-size: 4.5pt;
+}
+.bd-label.sz-square .l-upc {
+  font-size: 6pt;
+}
+.bd-label.sz-square .l-size {
+  font-size: 6pt;
+}
+.bd-label.sz-square .l-name {
+  font-size: 5.5pt;
+}
+
+/* ===== LABEL SIZE SELECTOR ===== */
+.size-select {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.size-select:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+
+/* ===== PRINT ===== */
+#print-zone {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 0;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #print-zone,
+  #print-zone * {
+    visibility: visible;
+  }
+  #print-zone {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+  }
+  #print-zone .bd-label {
+    width: 100vw !important;
+    height: 100vh !important;
+    padding: 0.08in 0.08in 0.06in !important;
+    page-break-after: always;
+    break-after: page;
+  }
+}
